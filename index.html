@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIPLOMATOR — V1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #162036;
+      --input-bg: #050811;
+      --border: #1e293b;
+      --border-soft: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81 55%, #0f766e);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .version-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, button, textarea {
+      font-family: inherit;
+    }
+
+    select {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      min-height: 42px;
+      max-width: 100%;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      border: 1px solid var(--border-soft);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 42px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      background: #1e2d4a;
+      border-color: #475569;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #022c22;
+      font-weight: 700;
+    }
+
+    .btn-emerald:hover {
+      background: #34d399;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 13px;
+      min-height: 42px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--emerald);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Card */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* Google Translate Style Section */
+    .gt-card {
+      border-color: rgba(99, 102, 241, 0.45);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(11, 18, 34, 0.98));
+    }
+
+    .gt-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .gt-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gt-panes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .gt-panes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gt-pane {
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 210px;
+    }
+
+    .gt-pane-output {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: #060b16;
+    }
+
+    .gt-pane-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    textarea {
+      width: 100%;
+      flex: 1;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-size: 15px;
+      line-height: 1.55;
+      resize: vertical;
+      min-height: 135px;
+      outline: none;
+    }
+
+    .output-box {
+      flex: 1;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #f8fafc;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 135px;
+    }
+
+    .gt-pane-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-info {
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+    }
+
+    .badge-safe {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-danger {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    /* Quick Examples */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .example-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border-soft);
+      color: #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .example-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Two Column Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sliders */
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .sliders-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .slider-card input[type="range"] {
+      width: 100%;
+      margin: 10px 0 4px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-card input[type="range"]:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Presets & Dialects */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border-soft);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      background: #1d2b47;
+    }
+
+    .preset-btn.active {
+      background: rgba(99, 102, 241, 0.24);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .dialect-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px var(--emerald);
+    }
+
+    /* Tone Meters */
+    .meter-row {
+      margin-bottom: 12px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--input-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Strategic Analysis Box */
+    .coach-box {
+      background: var(--input-bg);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .coach-box.visible {
+      display: block;
+    }
+
+    .coach-section {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .coach-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .solution-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* Comparison Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .compare-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .compare-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #c7d2fe;
+    }
+
+    .compare-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #064e3b;
+      border: 1px solid var(--emerald);
+      color: #ecfdf5;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Icona Cappello Elegante + Cravatta -->
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="11" y="4" width="14" height="10" rx="2" fill="#F8FAFC" />
+            <rect x="11" y="11" width="14" height="2.6" fill="#6366F1" />
+            <rect x="6" y="13.5" width="24" height="2.8" rx="1.4" fill="#F8FAFC" />
+            <path d="M15.5 19.5H20.5L19.5 22.5H16.5L15.5 19.5Z" fill="#10B981" />
+            <path d="M16.5 22.5H19.5L21 30.5L18 33.5L15 30.5L16.5 22.5Z" fill="#6366F1" stroke="#A5B4FC" stroke-width="0.9" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">DIPLOMATOR</span>
+            <span class="version-pill">V1</span>
+          </div>
+          <div class="brand-sub">Da Bar a Boardroom • Traduttore Diplomatico, Dialetti &amp; UTD</div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <label class="toggle-pill" title="Attiva Gemini Agent AI">
+          <input type="checkbox" id="useAiToggle" checked />
+          <span>🤖 Gemini Agent</span>
+        </label>
+        <label class="toggle-pill" title="Arricchisci con Google Search">
+          <input type="checkbox" id="useSearchToggle" />
+          <span>🌐 Web</span>
+        </label>
+        <button type="button" class="btn btn-emerald" id="clientReadyBtn">✨ Pronta per il Cliente</button>
+        <button type="button" class="btn btn-primary" id="analyzeCoachBtn">🧠 Analisi Strategica &amp; Soluzioni</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SEZIONE TRADUTTORE DEDICATA STILE GOOGLE TRANSLATE -->
+    <section class="card gt-card" aria-label="Traduttore stile Google Translate">
+      <div class="card-header">
+        <div class="card-title">🌐 Traduttore Stile Google Translate</div>
+        <span class="badge badge-info" id="activeStyleBadge">🕊️ Diplomatico 100%</span>
+      </div>
+
+      <div class="gt-row">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+            <div class="group-label" style="margin:0;">DA (Registro di partenza)</div>
+            <span id="detectedSourceBadge" class="badge badge-info" style="font-size:11px; padding:2px 8px;">✨ Rilevato: Volgare 100%</span>
+          </div>
+          <select id="gtSourceSelect" aria-label="Registro di partenza" style="width:100%;">
+            <option value="auto">✨ Rileva registro automatico</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:center;">
+          <button type="button" class="btn btn-primary" id="swapBtn" title="Inverti registro e testo" style="min-width:52px; font-size:16px;">⇄</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:8px;">
+          <div>
+            <div class="group-label">TRADUCI IN (Registro destinazione)</div>
+            <select id="gtTargetSelect" aria-label="Registro di destinazione" style="width:100%;"></select>
+          </div>
+          <div>
+            <div class="group-label">DIALETTO (Opzionale)</div>
+            <select id="gtDialectSelect" aria-label="Dialetto opzionale" style="width:100%;"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="gt-panes">
+        <!-- Riquadro Sinistro: Input -->
+        <div class="gt-pane">
+          <div class="gt-pane-top">
+            <span style="font-size:12px; font-weight:700; color:#cbd5e1;">📝 Testo originale / Sfogo</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn" id="pasteBtn" style="min-height:32px; padding:4px 10px; font-size:12px;">📋 Incolla</button>
+              <button type="button" class="btn" id="clearBtn" style="min-height:32px; padding:4px 10px; font-size:12px; color:#fda4af;">Svuota</button>
+            </div>
+          </div>
+
+          <textarea id="inputText" placeholder="Scrivi o incolla qui la frase da tradurre... (es. La pagina funziona, se non avete cambiato l'IP grazie al cazzo che non va niente.)">La pagina funziona, se non avete cambiato l'IP grazie al cazzo che non va niente.</textarea>
+
+          <div class="gt-pane-footer">
+            <span id="charCount" style="font-size:12px; color:var(--muted);">85 caratteri</span>
+            <span style="font-size:12px; color:var(--muted);">Traduzione istantanea attiva</span>
+          </div>
+        </div>
+
+        <!-- Riquadro Destro: Output -->
+        <div class="gt-pane gt-pane-output">
+          <div class="gt-pane-top">
+            <span style="font-size:12px; font-weight:700; color:#6ee7b7;">✨ Traduzione completa</span>
+            <span id="engineStatus" class="badge badge-safe" style="font-size:11px; padding:2px 8px;">Motore Pronto</span>
+          </div>
+
+          <div id="outputText" class="output-box"></div>
+
+          <div class="gt-pane-footer">
+            <button type="button" class="btn" id="retranslateBtn" style="min-height:34px; padding:5px 11px; font-size:12px;">🔄 Rigenera</button>
+            <button type="button" class="btn btn-emerald" id="copyOutputBtn" style="min-height:34px; padding:5px 14px; font-size:12px;">✅ Copia Traduzione</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Esempi rapidi -->
+      <div class="examples-grid">
+        <button type="button" class="example-btn" data-example="La pagina funziona, se non avete cambiato l'IP grazie al cazzo che non va niente.">🌐 Caso IP non cambiato</button>
+        <button type="button" class="example-btn" data-example="Sta roba è una merda totale, chi l'ha fatta non ha capito un cazzo.">💩 "Sta roba è una merda..."</button>
+        <button type="button" class="example-btn" data-example="Vi avevo già mandato il file venerdì scorso, leggete le mail prima di chiamare!">📎 File già inviato venerdì</button>
+        <button type="button" class="example-btn" data-example="Ma che senso ha fare una call alle 18:30 per ripetere cose che stavano già scritte su Jira?">📅 Call inutile alle 18:30</button>
+      </div>
+
+      <!-- Box Analisi Strategica & Soluzioni -->
+      <div id="coachBox" class="coach-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px; color:#c7d2fe;">🧠 Analisi Strategica &amp; Soluzioni Pronte all'Uso</strong>
+          <button type="button" class="btn" id="closeCoachBtn" style="min-height:30px; padding:3px 10px; font-size:12px;">Chiudi ✕</button>
+        </div>
+        <div id="coachContent"></div>
+      </div>
+    </section>
+
+    <!-- STUDIO CONTROLLI, STILI, DIALETTI E VOLGAROMETRO -->
+    <div class="studio-grid">
+      <!-- Colonna Sinistra: Slider + Stili + Dialetti -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🎚️ Calibrazione Fine, Stili &amp; Dialetti</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="sliderLockBadge" class="badge badge-warn" style="font-size:11px; padding:3px 9px;">🔒 Bloccato su stile</span>
+            <button type="button" class="btn" id="combo8020Btn" style="min-height:34px; padding:5px 11px; font-size:12px;">⚡ Sblocca &amp; Combo 80% / 20%</button>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-card">
+            <div class="slider-top">
+              <span style="color:#6ee7b7;">🎩 DIPLOMAZIA</span>
+              <span id="dipValue" class="badge badge-safe" style="padding:2px 8px;">80%</span>
+            </div>
+            <input type="range" id="diplomacySlider" min="0" max="100" value="80" />
+            <div class="slider-scale">
+              <span>Diretto</span>
+              <span>Cortese</span>
+              <span>Ambasciatore</span>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <span style="color:#fda4af;">🤬 VOLGARITÀ</span>
+              <span id="vulValue" class="badge badge-danger" style="padding:2px 8px;">20%</span>
+            </div>
+            <input type="range" id="vulgaritySlider" min="0" max="100" value="20" />
+            <div class="slider-scale">
+              <span>Educato</span>
+              <span>Colorito</span>
+              <span>Scaricatore</span>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <span style="color:#fcd34d;">🙃 SARCASMO</span>
+              <span id="sarValue" class="badge badge-warn" style="padding:2px 8px;">15%</span>
+            </div>
+            <input type="range" id="sarcasmSlider" min="0" max="100" value="15" />
+            <div class="slider-scale">
+              <span>Lineare</span>
+              <span>Pungente</span>
+              <span>Veleno</span>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <span style="color:#93c5fd;">📄 SEMPLICITÀ UTD</span>
+              <span id="simplicityValue" class="badge badge-info" style="padding:2px 8px;">70%</span>
+            </div>
+            <input type="range" id="simplicitySlider" min="0" max="100" value="70" />
+            <div class="slider-scale">
+              <span>Sintetico</span>
+              <span>Chiaro</span>
+              <span>Passo-Passo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-label">🏛️ Gerarchia &amp; Ruoli Diplomatici (Diplomazia/Volgarità fissi • UTD modificabile)</div>
+        <div class="presets-grid" id="diplomaticStylesGrid"></div>
+
+        <div class="group-label">💼 Stili Operativi, Forbiti, Storici &amp; Coloriti (Slider liberi)</div>
+        <div class="presets-grid" id="stylesGrid"></div>
+
+        <div class="group-label">Dialetti Regionali (Filtro aggiuntivo combinabile con qualsiasi stile)</div>
+        <div class="presets-grid" id="dialectsGrid" style="margin-bottom:0;"></div>
+      </section>
+
+      <!-- Colonna Destra: Volgarometro™ & Rischio -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📊 Analisi Tono &amp; Volgarometro™ (Confronto)</div>
+          <span id="riskBadge" class="badge badge-danger">🚨 Rischio Alto</span>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-top">
+            <span>🎩 Diplomazia (Orig. → Nuovo)</span>
+            <span id="meterDipText">15% → 100% (+85%)</span>
+          </div>
+          <div class="meter-track" style="margin-bottom:4px;" title="Originale">
+            <div id="meterDipBar" class="meter-fill" style="width:15%; background:rgba(16, 185, 129, 0.4);"></div>
+          </div>
+          <div class="meter-track" title="Nuovo Testo">
+            <div id="meterDipNewBar" class="meter-fill" style="width:100%; background:var(--emerald);"></div>
+          </div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-top">
+            <span>🤬 Volgarometro™ (Orig. → Nuovo)</span>
+            <span id="meterVulText">75% → 5% (-70%)</span>
+          </div>
+          <div class="meter-track" style="margin-bottom:4px;" title="Originale">
+            <div id="meterVulBar" class="meter-fill" style="width:75%; background:rgba(244, 63, 94, 0.4);"></div>
+          </div>
+          <div class="meter-track" title="Nuovo Testo">
+            <div id="meterVulNewBar" class="meter-fill" style="width:5%; background:var(--rose);"></div>
+          </div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-top">
+            <span>🙃 Sarcasmo (Orig. → Nuovo)</span>
+            <span id="meterSarText">60% → 10% (-50%)</span>
+          </div>
+          <div class="meter-track" style="margin-bottom:4px;" title="Originale">
+            <div id="meterSarBar" class="meter-fill" style="width:60%; background:rgba(245, 158, 11, 0.4);"></div>
+          </div>
+          <div class="meter-track" title="Nuovo Testo">
+            <div id="meterSarNewBar" class="meter-fill" style="width:10%; background:var(--amber);"></div>
+          </div>
+        </div>
+
+        <div id="toneCompareSummary" style="background:var(--input-bg); border:1px solid var(--border-soft); border-radius:12px; padding:10px 12px; margin-top:10px; font-size:12px; color:#e2e8f0; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span>🔍 Esito confronto:</span>
+          <span id="newRiskBadge" class="badge badge-safe" style="font-size:11px; padding:2px 8px;">✅ Nuovo testo sicuro</span>
+        </div>
+
+        <div style="background:var(--input-bg); border:1px solid var(--border); border-radius:12px; padding:12px; margin-top:10px; font-size:13px; color:#cbd5e1;">
+          <strong style="color:#ffffff; display:block; margin-bottom:4px;">💡 Suggerimento rapido:</strong>
+          <span id="toneAdviceText">Il messaggio contiene espressioni molto dirette. Usa "Diplomatico 100%" per clienti o "UTD Documentazione" per guide passo-passo.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONFRONTO COMPLETO SENZA TAGLI -->
+    <section class="card" style="margin-bottom:0;">
+      <div class="card-header">
+        <div class="card-title">📋 Tutte le Opzioni a Confronto (Testo Completo Integrale)</div>
+        <span style="font-size:12px; color:var(--muted);">Clicca "Usa" per applicare lo stile o "Copia" per gli appunti</span>
+      </div>
+      <div class="compare-grid" id="comparisonGrid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">✅ Copiato negli appunti!</div>
+
+  <script>
+    const STYLE_VARIANTS = [
+      { key: 'diplomatico100', group: 'diplomatic', label: '🕊️ Diplomatico 100%', diplomacy: 100, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'ambasciatore', group: 'diplomatic', label: '🏛️ Ambasciatore (Rapp. Perm. / Nunzio / Alto Comm.)', diplomacy: 100, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'inviato_speciale', group: 'diplomatic', label: '✈️ Inviato Speciale', diplomacy: 98, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'ministro_plen', group: 'diplomatic', label: '🎖️ Ministro Plenipotenziario', diplomacy: 96, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'consigliere_dip', group: 'diplomatic', label: '🧭 Consigliere Diplomatico', diplomacy: 94, vulgarity: 0, sarcasm: 5, lockSliders: true },
+      { key: 'incaricato_affari', group: 'diplomatic', label: '📑 Incaricato d’Affari', diplomacy: 92, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'consigliere_amb', group: 'diplomatic', label: '🏰 Consigliere d’Ambasciata', diplomacy: 90, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'consigliere_leg', group: 'diplomatic', label: '⚖️ Consigliere di Legazione', diplomacy: 88, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'console_gen', group: 'diplomatic', label: '🛂 Console Generale / Console', diplomacy: 86, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'segretario_leg', group: 'diplomatic', label: '🖋️ Segretario di Legazione', diplomacy: 84, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'addetto_attache', group: 'diplomatic', label: '📎 Addetto (Attaché)', diplomacy: 82, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'console_onorario', group: 'diplomatic', label: '🎗️ Console Onorario', diplomacy: 85, vulgarity: 0, sarcasm: 0, lockSliders: true },
+      { key: 'professionale', group: 'other', label: '💼 Professionale', diplomacy: 80, vulgarity: 0, sarcasm: 5, lockSliders: false },
+      { key: 'corporate', group: 'other', label: '🏢 Corporate / Manageriale', diplomacy: 85, vulgarity: 0, sarcasm: 10, lockSliders: false },
+      { key: 'tecnico', group: 'other', label: '⚙️ Tecnico Asessuato', diplomacy: 75, vulgarity: 0, sarcasm: 0, lockSliders: false },
+      { key: 'utd_doc', group: 'other', label: '📄 UTD Documentazione', diplomacy: 85, vulgarity: 0, sarcasm: 0, lockSliders: false },
+      { key: 'sindacale', group: 'other', label: '✊ Sindacale', diplomacy: 65, vulgarity: 5, sarcasm: 15, lockSliders: false },
+      { key: 'informale', group: 'other', label: '☕ Informale', diplomacy: 55, vulgarity: 5, sarcasm: 20, lockSliders: false },
+      { key: 'passivo', group: 'other', label: '🙃 Passivo-aggressivo', diplomacy: 40, vulgarity: 10, sarcasm: 90, lockSliders: false },
+      { key: 'radical_chic', group: 'other', label: '🧣 Radical Chic', diplomacy: 70, vulgarity: 0, sarcasm: 35, lockSliders: false },
+      { key: 'lord', group: 'other', label: '🧐 Lord Inglese', diplomacy: 95, vulgarity: 0, sarcasm: 40, lockSliders: false },
+      { key: 'nobile', group: 'other', label: '👑 Nobile / Aristocratico', diplomacy: 92, vulgarity: 0, sarcasm: 25, lockSliders: false },
+      { key: 'pastore', group: 'other', label: '🐑 Pastore / Bucolico', diplomacy: 75, vulgarity: 0, sarcasm: 10, lockSliders: false },
+      { key: 'dantesco', group: 'other', label: '📜 Poeta Dantesco', diplomacy: 80, vulgarity: 0, sarcasm: 20, lockSliders: false },
+      { key: 'burocrate800', group: 'other', label: '✒️ Burocrate Ottocentesco', diplomacy: 88, vulgarity: 0, sarcasm: 15, lockSliders: false },
+      { key: 'volgare25', group: 'other', label: '🌶️ Volgare 25%', diplomacy: 30, vulgarity: 25, sarcasm: 35, lockSliders: false },
+      { key: 'volgare50', group: 'other', label: '🔥 Volgare 50%', diplomacy: 15, vulgarity: 50, sarcasm: 45, lockSliders: false },
+      { key: 'volgare100', group: 'other', label: '🧨 Volgare 100%', diplomacy: 0, vulgarity: 100, sarcasm: 50, lockSliders: false },
+    ];
+
+    const DIALECT_VARIANTS = [
+      { key: 'none', label: '🇮🇹 Nessun dialetto (Neutro)' },
+      { key: 'romano', label: '🥪 Romano (MangiaPorchetta)' },
+      { key: 'romagnolo', label: '🥙 Romagnolo (MangiaPiadina)' },
+      { key: 'bolognese', label: '🍝 Bolognese (MangiaMortadella)' },
+      { key: 'napoletano', label: '🍕 Napoletano (MangiaPizza)' },
+      { key: 'sardo', label: '🍯 Sardo (MangiaSeada)' },
+    ];
+
+    const state = {
+      mode: 'preset',
+      preset: 'diplomatico100',
+      sourcePreset: 'auto',
+      dialect: 'none',
+      useAi: true,
+      useSearch: false,
+      requestSeq: 0,
+      aiTimer: null,
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyTextToClipboard(text) {
+      if (!text) return;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ Testo copiato negli appunti!');
+      } catch (e) {
+        showToast('⚠️ Impossibile copiare automaticamente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function detectScenario(rawText) {
+      const norm = (rawText || '').toLowerCase().trim();
+      if (norm.length > 180) return 'generic';
+      if (norm.includes('ip') && (norm.includes('pagina') || norm.includes('cazzo') || norm.includes('non va'))) return 'ip';
+      if ((norm.includes('roba') || norm.includes('codice')) && (norm.includes('merda') || norm.includes('schifo'))) return 'merda';
+      if (norm.includes('file') && (norm.includes('venerdì') || norm.includes('già mandato') || norm.includes('mail'))) return 'file';
+      if (norm.includes('call') && (norm.includes('18:30') || norm.includes('senso ha') || norm.includes('jira'))) return 'call';
+      return 'generic';
+    }
+
+    function sanitizeGenericText(text) {
+      let cleaned = (text || '').trim();
+      if (!cleaned) return 'Si richiede cortesemente un riscontro in merito a quanto segnalato.';
+
+      const rules = [
+        [/grazie al cazzo che/gi, 'è fisiologico che'],
+        [/grazie al cazzo/gi, "com'è naturale aspettarsi"],
+        [/non va un cazzo di niente/gi, 'il sistema non risulta affatto operativo'],
+        [/non va niente/gi, 'si verificano anomalie di funzionamento'],
+        [/non va una mazza/gi, 'si riscontrano malfunzionamenti'],
+        [/è una merda totale/gi, 'presenta gravi criticità strutturali'],
+        [/è una merda/gi, 'presenta diverse criticità strutturali'],
+        [/fa schifo/gi, 'non risponde agli standard qualitativi attesi'],
+        [/fa cagare/gi, 'necessita di una revisione tecnica'],
+        [/non ha capito un cazzo/gi, 'non ha allineato correttamente i requisiti'],
+        [/non capite un cazzo/gi, 'si ravvisa un chiaro disallineamento operativo'],
+        [/rompere i coglioni/gi, 'creare rallentamenti operativi'],
+        [/rompere le palle/gi, 'creare rallentamenti operativi'],
+        [/ma che senso ha/gi, "sarebbe opportuno valutare l'effettiva utilità di"],
+        [/leggete le mail/gi, 'si invita a fare riferimento alla corrispondenza pregressa'],
+        [/stronzat[ae]/gi, 'inesattezze'],
+        [/cazzat[ae]/gi, 'inesattezze'],
+        [/\bcazzo\b/gi, 'aspetto'],
+        [/\bmerda\b/gi, 'criticità'],
+        [/!+/g, '.'],
+      ];
+
+      rules.forEach(([pattern, sub]) => {
+        cleaned = cleaned.replace(pattern, sub);
+      });
+
+      cleaned = cleaned.replace(/^(ma|e comunque)\s+/i, '').trim();
+      cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+      if (!/[.?!]$/.test(cleaned)) cleaned += '.';
+      return cleaned;
+    }
+
+    function buildUtdDocumentation(rawText, simplicity = 70) {
+      const clean = sanitizeGenericText(rawText).replace(/\.$/, '');
+      const lower = clean.charAt(0).toLowerCase() + clean.slice(1);
+      if (simplicity >= 75) {
+        return (
+          `Guida semplice (UTD Documentazione):\n` +
+          `1. Cosa succede in parole semplici: ${lower}.\n` +
+          `2. Cosa bisogna fare passo dopo passo: verificare che il prerequisito indicato sia stato completato prima di proseguire.\n` +
+          `3. Come controllare che funzioni: ripetere il test finale e confermare che il collegamento o la pagina risponda regolarmente.`
+        );
+      }
+      if (simplicity >= 40) {
+        return (
+          `Nota per la documentazione UTD: ${clean}. ` +
+          `Per evitare dubbi operativi, assicurarsi di aver eseguito i passaggi preliminari nell'ordine corretto prima della verifica finale.`
+        );
+      }
+      return `Procedura UTD: ${clean}. Verificare i prerequisiti e validare l'esito del test.`;
+    }
+
+    function applyDialectOverlay(text, dialectKey) {
+      if (!dialectKey || dialectKey === 'none') return text;
+      const clean = text.trim();
+      const lower = clean.charAt(0).toLowerCase() + clean.slice(1);
+
+      const overlays = {
+        romano: `Aò regà, dimose er vero senza giracce intorno: ${lower} Daje su, sistemamo subito 'sta storia e poi se annamo a magnà 'na bella porchetta a Ariccia!`,
+        romagnolo: `Mo pataca, ascolta un po' qua: ${lower} Dai su, mettiamoci a posto davanti a una piadina che non se ne può più!`,
+        bolognese: `Socmel ragaz, qui bisogna dirlo chiaro: ${lower} Dai, sistemiamo 'sta roba prima di andare a tagliatelle e mortadella!`,
+        napoletano: `Guagliù, facciamoci capire senza giri di parole: ${lower} Jamme bell, sistemiamo subito che poi ci prendiamo una pizza come si deve!`,
+        sardo: `Eja, ascolta bene com'è la faccenda: ${lower} Ajò, sistemiamo subito senza perdere tempo, che poi ci meritiamo una bella seada!`,
+      };
+      return overlays[dialectKey] || clean;
+    }
+
+    function transformByPreset(rawText, presetKey) {
+      const text = (rawText || '').trim();
+      if (!text) return 'Inserisci un testo nel riquadro a sinistra per visualizzare la traduzione completa.';
+
+      const scenario = detectScenario(text);
+      const simplicityVal = parseInt(document.getElementById('simplicitySlider')?.value || '70', 10);
+
+      if (presetKey === 'utd_doc') {
+        return buildUtdDocumentation(text, simplicityVal);
+      }
+
+      if (scenario === 'ip') {
+        const ipMap = {
+          diplomatico100: "La pagina è stata verificata e risulta regolarmente funzionante. Qualora il cambio dell'indirizzo IP non sia ancora stato effettuato, è normale che non si stabilisca la comunicazione.",
+          ambasciatore: "Eccellenza, nell'ambito delle nostre plenipotenziarie verifiche, ho l'onore di rappresentarLe che la pagina web risulta pienamente operante; nondimeno, finché codesta Sede non avrà ratificato il mutamento dell'indirizzo IP, ogni canale di dialogo resterà sospeso.",
+          inviato_speciale: "Su preciso mandato straordinario per la risoluzione della presente crisi tecnica, attesto che la pagina è pienamente attiva; si richiede tuttavia l'immediato sblocco bilaterale tramite l'aggiornamento dell'indirizzo IP.",
+          ministro_plen: "Avvalendomi dei pieni poteri conferitimi sulla piattaforma, comunico ufficialmente che la pagina risponde regolarmente; la piena ripresa delle relazioni telematiche resta subordinata all'attuazione del nuovo indirizzo IP.",
+          consigliere_dip: "Sul piano della strategia istituzionale, evidenzio con discrezione che la nostra pagina è perfettamente funzionante, mentre il mancato allineamento dell'indirizzo IP rappresenta l'unico nodo politico-operativo da sciogliere.",
+          incaricato_affari: "In assenza del titolare e nelle more della reggenza corrente, assicuro la continuità operativa della pagina e sollecito con urgenza il completamento tecnico del cambio IP.",
+          consigliere_amb: "Nel coordinamento ordinario tra le nostre cancellerie tecniche, segnalo che la pagina è attiva e che occorre semplicemente finalizzare la procedura di variazione dell'indirizzo IP.",
+          consigliere_leg: "Sotto il profilo regolamentare e procedurale della delegazione, si rileva che la pagina è conforme e attiva, ma l'omessa trascrizione del nuovo IP impedisce l'instradamento.",
+          console_gen: "A tutelare la piena fruibilità dei servizi per l'intera utenza sul territorio, confermiamo l'operatività della pagina e invitiamo gli uffici competenti a registrare il nuovo indirizzo IP.",
+          segretario_leg: "Si trasmette per competenza nota di riscontro: la pagina risulta attiva; si resta in attesa di conferma scritta circa l'avvenuta esecuzione del cambio IP.",
+          addetto_attache: "In qualità di Addetto tecnico al dossier, certifico il corretto funzionamento dell'infrastruttura pagina e segnalo il prerequisito specialistico del cambio IP.",
+          console_onorario: "Con spirito di amichevole collaborazione e buon vicinato, vi informo che la nostra pagina funziona a meraviglia e che basterà aggiornare l'IP per tornare subito in contatto.",
+          professionale: "La pagina funziona correttamente. Se il cambio IP non è stato ancora eseguito, è fisiologico riscontrare mancata comunicazione.",
+          corporate: "A seguito delle opportune verifiche lato nostro, l'asset web risulta pienamente operativo. Si suggerisce di validare l'avvenuta propagazione del nuovo indirizzo IP al fine di sbloccare i flussi di comunicazione.",
+          tecnico: "Status HTTP 200 OK sulla pagina di destinazione. L'assenza di connettività è imputabile al mancato aggiornamento del record DNS / indirizzo IP lato client.",
+          sindacale: "Teniamo a precisare che il personale tecnico ha già garantito la piena operatività della pagina. Ribadiamo che, in assenza del necessario adeguamento dell'indirizzo IP da parte dei reparti preposti, non possono essere imputati disservizi al nostro team.",
+          informale: "La pagina va benissimo, se non avete ancora cambiato l'IP è normale che non comunichi.",
+          passivo: "Come facilmente prevedibile, la pagina funziona benissimo; chiaramente, se nessuno ha ancora trovato il tempo di aggiornare l'IP come richiesto, difficilmente potrà comunicare da sola.",
+          radical_chic: "La piattaforma è intrinsecamente performante nel suo ecosistema digitale; tuttavia, senza decostruire il vecchio paradigma dell'indirizzo IP, il flusso comunicativo resta inevitabilmente distopico.",
+          lord: "La pagina funziona con impeccabile flemma britannica; nondimeno, qualora non si sia ancora provveduto all'aggiornamento dell'indirizzo IP, è del tutto naturale che il dialogo telematico taccia.",
+          nobile: "Sappiate che la nostra pagina opera con pieno vigore; ma se codesta casata non ha ancora provveduto a mutar l'indirizzo IP, vano sarà attendersi risposta alcuna.",
+          pastore: "La fonte dell'acqua scorre limpida, figliolo, ma se non hai ancora spostato il cancello sul nuovo sentiero dell'IP, il gregge non potrà mai arrivarci.",
+          dantesco: "La pagina ben opra e vive sana; ma se l'antico IP non fu mutato, per ver dire ogni fatica è vana.",
+          burocrate800: "Si certifica che la pagina telematica risulta regolarmente attiva; tuttavia, in difetto di formale aggiornamento dell'indirizzo IP presso gli uffici competenti, la comunicazione rimane sospesa.",
+          volgare25: "La pagina funziona, se non fate il cambio IP poi non lamentatevi se non va una mazza.",
+          volgare50: "La pagina funziona, se non avete cambiato l'IP grazie al cazzo che non va nulla.",
+          volgare100: "La pagina funziona. Se nessuno cambia quell'IP è ovvio che non va un cazzo di niente.",
+        };
+        if (ipMap[presetKey]) return ipMap[presetKey];
+      }
+
+      const clean = sanitizeGenericText(text);
+      const baseNoDot = clean.endsWith('.') ? clean.slice(0, -1) : clean;
+      const lower = baseNoDot.charAt(0).toLowerCase() + baseNoDot.slice(1);
+
+      const genericMap = {
+        diplomatico100: `Gentile interlocutore, desideriamo segnalare cortesemente che ${lower}. Restiamo a completa disposizione per allinearci sulla soluzione migliore.`,
+        ambasciatore: `Eccellenza, nell'esercizio delle mie funzioni di Rappresentante Permanente, ho l'alto onore di significarLe che ${lower}, confidando nella nostra consolidata intesa per un sollecito composito.`,
+        inviato_speciale: `In qualità di Inviato Speciale incaricato di seguire questo dossier prioritario, porto alla Vostra attenzione che ${lower}, auspicando una rapida intesa risolutiva.`,
+        ministro_plen: `In veste di Ministro Plenipotenziario, comunico ufficialmente che ${lower}, restando pronto a sottoscrivere le misure operative necessarie al superamento dell'impasse.`,
+        consigliere_dip: `Sotto il profilo dell'opportunità istituzionale e del posizionamento strategico, suggerisco di considerare con attenzione che ${lower}.`,
+        incaricato_affari: `Nella mia qualità di Incaricato d'Affari ad interim, assicuro il presidio costante della pratica e segnalo con urgenza che ${lower}.`,
+        consigliere_amb: `Nel quadro del coordinamento ordinario tra le nostre delegazioni, desidero condividere in spirito costruttivo che ${lower}.`,
+        consigliere_leg: `Sotto l'aspetto procedurale e regolamentare della missione, si sottopone all'attenzione della delegazione che ${lower}.`,
+        console_gen: `A tutela del buon funzionamento dei servizi consolari e dell'assistenza agli utenti, informo formalmente che ${lower}.`,
+        segretario_leg: `Si rassegna per i seguiti di competenza la presente nota informativa, dalla quale emerge che ${lower}.`,
+        addetto_attache: `Quale Addetto settoriale incaricato dell'istruttoria specialistica sul tema, segnalo puntualmente che ${lower}.`,
+        console_onorario: `Con vivo spirito di amicizia e fattiva collaborazione civica, mi permetto di far presente che ${lower}.`,
+        professionale: `Buongiorno, vi informo che ${lower}. Vi prego di darmi un riscontro appena possibile.`,
+        corporate: `In un'ottica di allineamento strategico e continuous improvement, evidenziamo che ${lower}. Procediamo con il relativo follow-up.`,
+        tecnico: `Nota operativa: si rileva che ${lower}. Si richiede verifica e risoluzione secondo procedura standard.`,
+        sindacale: `A tutela della correttezza dei flussi operativi, si fa presente formalmente che ${lower}. Si auspica un immediato intervento risolutivo.`,
+        informale: `Ciao, guarda che ${lower}. Fammi sapere appena riesci!`,
+        passivo: `Come avrete sicuramente già notato con la consueta attenzione, ${lower}. Ma prendetevi pure tutto il tempo che serve.`,
+        radical_chic: `In una visione olistica del nostro storytelling operativo, emerge chiaramente che ${lower}, rendendo necessario ripensare il paradigma di engagement.`,
+        lord: `Mio stimatissimo interlocutore, con la consueta flemma mi pregio di farle notare che ${lower}, confidando in un suo sollecito e signorile riscontro.`,
+        nobile: `Illustrissimo Signore, ci pregiamo di significarvi con ogni onore che ${lower}, affinché si provveda quanto prima con magnanima sollecitudine.`,
+        pastore: `Ascolta bene, figliolo: ${lower}, e finché non sistemiamo il recinto con pazienza e buon senso, le pecore non torneranno all'ovile.`,
+        dantesco: `Or dunque intendi ciò che qui si narra: ${lower}, ché laddove manca l'opra accorta, nulla giunge a riva.`,
+        burocrate800: `Con la presente istanza si porta a conoscenza delle Signorie Vostre Ill.me che ${lower}, restando in attesa di superiore determinazione.`,
+        volgare25: `Diciamocelo chiaro: ${lower}, ed è già una bella rottura doverlo ripetere.`,
+        volgare50: `Ma porca miseria, ${lower}! Possibile che tocca sempre dirlo?!`,
+        volgare100: `Ma cazzo, ${lower}! È così difficile da capire?!`,
+      };
+
+      return genericMap[presetKey] || clean;
+    }
+
+    function transformBySliders(rawText, diplomacy, vulgarity, simplicity, sarcasm = 15) {
+      const text = (rawText || '').trim();
+      if (!text) return 'Inserisci un testo nel riquadro a sinistra.';
+
+      if (simplicity >= 85 && diplomacy >= 60 && vulgarity <= 15 && sarcasm <= 25) {
+        return buildUtdDocumentation(text, simplicity);
+      }
+      if (sarcasm >= 70 && vulgarity <= 20) {
+        return transformByPreset(text, 'passivo');
+      }
+      if (sarcasm >= 45 && diplomacy >= 60 && vulgarity <= 15) {
+        const prof = transformByPreset(text, 'professionale');
+        return `${prof} Confidiamo naturalmente che questa volta il punto riceva la consueta, fulminea attenzione.`;
+      }
+      if (diplomacy >= 85 && vulgarity === 0) {
+        return transformByPreset(text, 'diplomatico100');
+      }
+      if (diplomacy >= 65 && vulgarity >= 15) {
+        const polite = transformByPreset(text, 'professionale');
+        return vulgarity < 45
+          ? `${polite} Detto ciò, continuare a rincorrere queste sviste sta diventando un bel po' una rottura.`
+          : `${polite} Però diciamocelo chiaramente: è davvero una rottura di cazzo doverlo ripetere ogni volta.`;
+      }
+      if (diplomacy < 40) {
+        if (vulgarity >= 75) return transformByPreset(text, 'volgare100');
+        if (vulgarity >= 40) return transformByPreset(text, 'volgare50');
+        if (vulgarity >= 15) return transformByPreset(text, 'volgare25');
+        return sarcasm >= 40 ? transformByPreset(text, 'passivo') : transformByPreset(text, 'informale');
+      }
+      if (diplomacy >= 65) return transformByPreset(text, 'professionale');
+      if (diplomacy >= 45) return sarcasm >= 40 ? transformByPreset(text, 'passivo') : transformByPreset(text, 'informale');
+      return transformByPreset(text, 'passivo');
+    }
+
+    function analyzeTone(text) {
+      const norm = (text || '').toLowerCase();
+      if (!norm.trim()) return { diplomacy: 50, vulgarity: 0, sarcasm: 0 };
+
+      let vulgarity = 5;
+      ['cazzo', 'merda', 'schifo', 'cagare', 'stronz', 'fanculo', 'coglion', 'mazza', 'rottura', 'palle', 'pirla'].forEach((w) => {
+        if (norm.includes(w)) vulgarity += 35;
+      });
+      vulgarity = Math.min(100, vulgarity);
+
+      let sarcasm = 10;
+      ['grazie al', 'bravi', 'complimenti', 'ovvio', 'ma che senso ha', 'leggete le mail', 'sveglia', '?!', '!!'].forEach((m) => {
+        if (norm.includes(m)) sarcasm += 25;
+      });
+      sarcasm = Math.min(100, sarcasm);
+
+      let diplomacy = 55;
+      ['gentile', 'cortesemente', 'cordiali', 'per favore', 'grazie', 'potrebbe', 'qualora', 'disponibile', 'criticità'].forEach((p) => {
+        if (norm.includes(p)) diplomacy += 15;
+      });
+      diplomacy = Math.max(0, Math.min(100, diplomacy - Math.round(vulgarity * 0.65) - Math.round(sarcasm * 0.25)));
+
+      return { diplomacy, vulgarity, sarcasm };
+    }
+
+    function detectSourceStyle(rawText) {
+      const t = (rawText || '').toLowerCase().trim();
+      if (!t) return 'informale';
+
+      const tone = analyzeTone(rawText);
+
+      // 1. Volgarometro™
+      if (tone.vulgarity >= 65) return 'volgare100';
+      if (tone.vulgarity >= 35) return 'volgare50';
+      if (tone.vulgarity >= 15) return 'volgare25';
+
+      // 2. Registri forbiti, storici & caratteriali
+      if (/\b(eccellenza|rappresentante permanente|nunzio|alto commissario|plenipotenziarie)\b/.test(t)) return 'ambasciatore';
+      if (/\b(inviato speciale|mandato straordinario|sblocco bilaterale)\b/.test(t)) return 'inviato_speciale';
+      if (/\b(ministro plenipotenziario|pieni poteri)\b/.test(t)) return 'ministro_plen';
+      if (/\b(consigliere diplomatico|opportunità istituzionale)\b/.test(t)) return 'consigliere_dip';
+      if (/\b(incaricato d'affari|ad interim|reggenza)\b/.test(t)) return 'incaricato_affari';
+      if (/\b(consigliere d'ambasciata|cancellerie)\b/.test(t)) return 'consigliere_amb';
+      if (/\b(consigliere di legazione|profilo regolamentare)\b/.test(t)) return 'consigliere_leg';
+      if (/\b(console generale|servizi consolari)\b/.test(t)) return 'console_gen';
+      if (/\b(segretario di legazione|seguiti di competenza)\b/.test(t)) return 'segretario_leg';
+      if (/\b(addetto|attaché|istruttoria specialistica)\b/.test(t)) return 'addetto_attache';
+      if (/\b(console onorario|buon vicinato|collaborazione civica)\b/.test(t)) return 'console_onorario';
+      if (/\b(distopico|olistico|decostruire|paradigma|vision|storytelling|engagement)\b/.test(t)) return 'radical_chic';
+      if (/\b(flemma|illustrissimo|signorie vostre|istanza|determinazione|magnanima)\b/.test(t)) return 'burocrate800';
+      if (/\b(flemma|britannica|signorile)\b/.test(t)) return 'lord';
+      if (/\b(casata|magnanima|illustrissimo)\b/.test(t)) return 'nobile';
+      if (/\b(gregge|ovile|sentiero|pascolo)\b/.test(t)) return 'pastore';
+      if (/\b(opra|ch'è|ond'è|dante|commedia|giron)\b/.test(t)) return 'dantesco';
+
+      // 3. Stili operativi e tecnici
+      if (/\b(status|http|dns|ip|record|log|endpoint|bug|commit|deploy|ticket|jira)\b/.test(t)) return 'tecnico';
+      if (/\b(sinergie|deliverable|stakeholder|follow-up|allineamento|kpi|roadmap|benchmark)\b/.test(t)) return 'corporate';
+      if (/\b(tutela|diritto|personale|rappresentanza|disconnessione|procedura|ripartizione)\b/.test(t)) return 'sindacale';
+      if (/\b(gentile|cortesemente|cordiali|auspichiamo|ringraziamo|riscontro)\b/.test(t)) return 'diplomatico100';
+      if (/\b(buongiorno|cordialmente|gentilmente|in merito|segnalo)\b/.test(t)) return 'professionale';
+
+      // 4. Sarcasmo / Passivo-aggressivo
+      if (tone.sarcasm >= 45) return 'passivo';
+
+      return 'informale';
+    }
+
+    function updateDetectedSourceBadge(rawText) {
+      const badge = document.getElementById('detectedSourceBadge');
+      if (!badge) return;
+      if (state.sourcePreset !== 'auto') {
+        const found = STYLE_VARIANTS.find((v) => v.key === state.sourcePreset);
+        badge.textContent = `🎯 Manuale: ${found ? found.label : state.sourcePreset}`;
+        badge.className = 'badge badge-info';
+        return;
+      }
+      const detectedKey = detectSourceStyle(rawText);
+      const found = STYLE_VARIANTS.find((v) => v.key === detectedKey);
+      badge.textContent = `✨ Rilevato: ${found ? found.label : '☕ Informale'}`;
+      badge.className = 'badge badge-safe';
+    }
+
+    function formatDelta(origVal, newVal) {
+      const diff = newVal - origVal;
+      const sign = diff > 0 ? '+' : '';
+      return `${origVal}% → ${newVal}% (${sign}${diff}%)`;
+    }
+
+    function updateToneMeters(rawText, convertedText = '') {
+      const origTone = analyzeTone(rawText);
+      const newTone = analyzeTone(convertedText || rawText);
+
+      document.getElementById('meterDipText').textContent = formatDelta(origTone.diplomacy, newTone.diplomacy);
+      document.getElementById('meterDipBar').style.width = origTone.diplomacy + '%';
+      document.getElementById('meterDipNewBar').style.width = newTone.diplomacy + '%';
+
+      document.getElementById('meterVulText').textContent = formatDelta(origTone.vulgarity, newTone.vulgarity);
+      document.getElementById('meterVulBar').style.width = origTone.vulgarity + '%';
+      document.getElementById('meterVulNewBar').style.width = newTone.vulgarity + '%';
+
+      document.getElementById('meterSarText').textContent = formatDelta(origTone.sarcasm, newTone.sarcasm);
+      document.getElementById('meterSarBar').style.width = origTone.sarcasm + '%';
+      document.getElementById('meterSarNewBar').style.width = newTone.sarcasm + '%';
+
+      const riskBadge = document.getElementById('riskBadge');
+      const newRiskBadge = document.getElementById('newRiskBadge');
+      const adviceEl = document.getElementById('toneAdviceText');
+
+      if (origTone.vulgarity >= 50) {
+        riskBadge.textContent = '🚨 Orig: Rischio Alto';
+        riskBadge.className = 'badge badge-danger';
+      } else if (origTone.vulgarity >= 20 || origTone.sarcasm >= 50) {
+        riskBadge.textContent = '⚠️ Orig: Attrito / Sarcasmo';
+        riskBadge.className = 'badge badge-warn';
+      } else {
+        riskBadge.textContent = '✅ Orig: Equilibrato';
+        riskBadge.className = 'badge badge-safe';
+      }
+
+      if (newRiskBadge) {
+        if (newTone.vulgarity >= 45) {
+          newRiskBadge.textContent = `🚨 Nuovo: Rischio Alto (${newTone.vulgarity}% volg.)`;
+          newRiskBadge.className = 'badge badge-danger';
+        } else if (newTone.vulgarity >= 20 || newTone.sarcasm >= 45) {
+          newRiskBadge.textContent = `⚠️ Nuovo: Pungente / Sarcastico (${newTone.sarcasm}% sarc.)`;
+          newRiskBadge.className = 'badge badge-warn';
+        } else {
+          newRiskBadge.textContent = `✅ Nuovo: Pronto all'invio (${newTone.diplomacy}% dip.)`;
+          newRiskBadge.className = 'badge badge-safe';
+        }
+      }
+
+      if (origTone.vulgarity >= 50 && newTone.vulgarity <= 15) {
+        adviceEl.textContent = `Ottima bonifica: il Volgarometro™ scende da ${origTone.vulgarity}% a ${newTone.vulgarity}% e la diplomazia sale a ${newTone.diplomacy}%.`;
+      } else if (newTone.vulgarity >= 40 || newTone.sarcasm >= 45) {
+        adviceEl.textContent = 'Il nuovo testo conserva ancora una componente colorita o sarcastica: ideale per sfoghi interni, sconsigliato per clienti esterni.';
+      } else {
+        adviceEl.textContent = 'Confronto ottimale: il nuovo testo mantiene i concetti chiave riducendo attriti e ambiguità.';
+      }
+    }
+
+    function getCurrentToneLabel() {
+      const dialectObj = DIALECT_VARIANTS.find((d) => d.key === state.dialect);
+      const dialectSuffix = dialectObj && dialectObj.key !== 'none' ? ` + ${dialectObj.label}` : '';
+      if (state.mode === 'preset') {
+        const found = STYLE_VARIANTS.find((v) => v.key === state.preset);
+        return (found ? found.label : state.preset) + dialectSuffix;
+      }
+      const d = document.getElementById('diplomacySlider').value;
+      const v = document.getElementById('vulgaritySlider').value;
+      const sar = document.getElementById('sarcasmSlider').value;
+      const s = document.getElementById('simplicitySlider').value;
+      return `🎚️ Dip ${d}% • Volg ${v}% • Sarc ${sar}% • UTD ${s}%${dialectSuffix}`;
+    }
+
+    function buildLocalOutput(rawText) {
+      let base = '';
+      const s = parseInt(document.getElementById('simplicitySlider').value, 10);
+      const sar = parseInt(document.getElementById('sarcasmSlider').value, 10);
+      if (state.mode === 'preset') {
+        base = transformByPreset(rawText, state.preset);
+        const activeStyle = STYLE_VARIANTS.find((v) => v.key === state.preset);
+        if (activeStyle && activeStyle.group === 'diplomatic' && state.preset !== 'utd_doc' && rawText.trim()) {
+          if (s >= 80) {
+            base += `\n\nIn termini semplici e operativi (UTD ${s}%): verificare i prerequisiti tecnici e confermare il regolare funzionamento al termine dell'attività.`;
+          } else if (s <= 30) {
+            base += ` (Sintesi UTD ${s}%: allineamento prerequisito e verifica esito).`;
+          }
+        }
+      } else {
+        const d = parseInt(document.getElementById('diplomacySlider').value, 10);
+        const v = parseInt(document.getElementById('vulgaritySlider').value, 10);
+        base = transformBySliders(rawText, d, v, s, sar);
+      }
+      return applyDialectOverlay(base, state.dialect);
+    }
+
+    function renderComparisonGrid(rawText) {
+      const grid = document.getElementById('comparisonGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      STYLE_VARIANTS.forEach((item) => {
+        const fullConverted = applyDialectOverlay(transformByPreset(rawText, item.key), state.dialect);
+        const card = document.createElement('div');
+        card.className = 'compare-card';
+        card.innerHTML = `
+          <div>
+            <div class="compare-card-top">
+              <span>${item.label}</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn use-btn" style="min-height:28px; padding:3px 9px; font-size:11px;">Usa</button>
+                <button type="button" class="btn copy-btn" style="min-height:28px; padding:3px 9px; font-size:11px;">Copia</button>
+              </div>
+            </div>
+            <div class="compare-text" style="margin-top:8px;">${fullConverted}</div>
+          </div>
+        `;
+        card.querySelector('.use-btn').addEventListener('click', () => {
+          selectPreset(item.key);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        card.querySelector('.copy-btn').addEventListener('click', () => copyTextToClipboard(fullConverted));
+        grid.appendChild(card);
+      });
+    }
+
+    async function callGeminiAgent(rawText, targetToneLabel, sourceStyleKey, dialectKey, useSearch) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const sourceObj = STYLE_VARIANTS.find((s) => s.key === sourceStyleKey);
+      const sourceDesc = sourceObj ? sourceObj.label : sourceStyleKey;
+      const dialectObj = DIALECT_VARIANTS.find((d) => d.key === dialectKey);
+      const dialectInstruction =
+        dialectObj && dialectObj.key !== 'none'
+          ? `Applica inoltre una coloritura regionale autentica e naturale in stile ${dialectObj.label}.`
+          : 'Mantieni l’italiano standard coerente con il registro richiesto.';
+
+      const systemPrompt =
+        `Sei DIPLOMATOR, un esperto agente linguistico italiano.\n` +
+        `REGISTRO DI PARTENZA RILEVATO: ${sourceDesc}\n` +
+        `REGISTRO DI DESTINAZIONE RICHIESTO: ${targetToneLabel}\n` +
+        `${dialectInstruction}\n` +
+        `REGOLE:\n` +
+        `- Traduci l'INTERO testo mantenendo tutti i concetti, dettagli tecnici e richieste senza riassumere né tagliare nulla.\n` +
+        `- Se il registro richiesto è "UTD Documentazione", spiega ogni passaggio nel modo più semplice, lineare e chiaro possibile per la documentazione tecnica/utente.\n` +
+        `- Restituisci SOLO il testo finale pronto da copiare, senza premesse né virgolette.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: rawText }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+      };
+
+      if (useSearch) {
+        payload.tools = [{ google_search: {} }];
+      }
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Risposta vuota');
+          return { text: text.trim() };
+        } catch (err) {
+          if (attempt === delays.length) throw err;
+          await new Promise((r) => setTimeout(r, delays[attempt]));
+        }
+      }
+    }
+
+    function refreshOutput() {
+      const rawText = document.getElementById('inputText').value;
+      const charCountEl = document.getElementById('charCount');
+      if (charCountEl) charCountEl.textContent = rawText.length + ' caratteri';
+
+      updateDetectedSourceBadge(rawText);
+      renderComparisonGrid(rawText);
+
+      const badge = document.getElementById('activeStyleBadge');
+      if (badge) badge.textContent = getCurrentToneLabel();
+
+      const localText = buildLocalOutput(rawText);
+      document.getElementById('outputText').textContent = localText;
+      updateToneMeters(rawText, localText);
+
+      clearTimeout(state.aiTimer);
+      if (!state.useAi || !rawText.trim()) {
+        document.getElementById('engineStatus').textContent = 'Motore Locale Attivo';
+        document.getElementById('engineStatus').className = 'badge badge-info';
+        return;
+      }
+
+      const seq = ++state.requestSeq;
+      document.getElementById('engineStatus').textContent = '⏳ Gemini Agent...';
+      document.getElementById('engineStatus').className = 'badge badge-warn';
+
+      state.aiTimer = setTimeout(async () => {
+        try {
+          const effectiveSource = state.sourcePreset === 'auto' ? detectSourceStyle(rawText) : state.sourcePreset;
+          const aiPayload = await callGeminiAgent(rawText, getCurrentToneLabel(), effectiveSource, state.dialect, state.useSearch);
+          if (seq === state.requestSeq) {
+            document.getElementById('outputText').textContent = aiPayload.text;
+            updateToneMeters(rawText, aiPayload.text);
+            document.getElementById('engineStatus').textContent = state.useSearch ? '✨ Gemini Agent + Web' : '✨ Gemini Agent';
+            document.getElementById('engineStatus').className = 'badge badge-safe';
+          }
+        } catch (e) {
+          if (seq === state.requestSeq) {
+            document.getElementById('engineStatus').textContent = 'Motore Locale (Fallback)';
+            document.getElementById('engineStatus').className = 'badge badge-info';
+            updateToneMeters(rawText, localText);
+          }
+        }
+      }, 420);
+    }
+
+    function renderStrategicSolutions() {
+      const rawText = document.getElementById('inputText').value.trim();
+      const box = document.getElementById('coachBox');
+      const content = document.getElementById('coachContent');
+      box.classList.add('visible');
+
+      if (!rawText) {
+        content.innerHTML = '<div style="color:var(--muted); font-size:13px;">Inserisci prima una frase nel traduttore per ricevere analisi strategica e soluzioni pronte.</div>';
+        return;
+      }
+
+      const tone = analyzeTone(rawText);
+      const sol1 = transformByPreset(rawText, 'diplomatico100');
+      const sol2 = transformByPreset(rawText, 'tecnico');
+      const sol3 = buildUtdDocumentation(rawText, 85);
+
+      const riskSummary =
+        tone.vulgarity >= 40
+          ? 'Il testo originale scarica frustrazione diretta sull’interlocutore: alto rischio di chiusura difensiva o escalation.'
+          : 'Il messaggio ha una base chiara, ma può essere reso ancora più efficace separando il dato tecnico dalla richiesta operativa.';
+
+      content.innerHTML = `
+        <div class="coach-section">
+          <div style="font-size:12px; font-weight:700; color:#fda4af; text-transform:uppercase;">1. Diagnosi Comunicativa</div>
+          <div style="font-size:13.5px; margin-top:4px; color:#e2e8f0;">${riskSummary}</div>
+        </div>
+        <div class="coach-section">
+          <div style="font-size:12px; font-weight:700; color:#6ee7b7; text-transform:uppercase;">2. Soluzioni Operative Pronte da Inviare</div>
+          <div class="solution-item">
+            <div><strong style="color:#a5b4fc;">Opzione A (Massima Diplomazia):</strong><br/>${sol1}</div>
+            <button type="button" class="btn copy-sol-1" style="min-height:32px; padding:4px 10px; font-size:12px;">Copia</button>
+          </div>
+          <div class="solution-item">
+            <div><strong style="color:#93c5fd;">Opzione B (Tecnico / Oggettivo):</strong><br/>${sol2}</div>
+            <button type="button" class="btn copy-sol-2" style="min-height:32px; padding:4px 10px; font-size:12px;">Copia</button>
+          </div>
+          <div class="solution-item">
+            <div style="white-space:pre-wrap;"><strong style="color:#fcd34d;">Opzione C (UTD Documentazione Chiara):</strong><br/>${sol3}</div>
+            <button type="button" class="btn copy-sol-3" style="min-height:32px; padding:4px 10px; font-size:12px;">Copia</button>
+          </div>
+        </div>
+        <div class="coach-section">
+          <div style="font-size:12px; font-weight:700; color:#c7d2fe; text-transform:uppercase;">3. Prossimo Passo Consigliato</div>
+          <div style="font-size:13.5px; margin-top:4px; color:#e2e8f0;">Invia la versione scelta chiedendo una conferma scritta sull'azione attesa e proponendo una verifica rapida di 5 minuti solo se il blocco persiste.</div>
+        </div>
+      `;
+
+      content.querySelector('.copy-sol-1').addEventListener('click', () => copyTextToClipboard(sol1));
+      content.querySelector('.copy-sol-2').addEventListener('click', () => copyTextToClipboard(sol2));
+      content.querySelector('.copy-sol-3').addEventListener('click', () => copyTextToClipboard(sol3));
+    }
+
+    function selectPreset(presetKey) {
+      state.mode = 'preset';
+      state.preset = presetKey;
+      const targetSel = document.getElementById('gtTargetSelect');
+      if (targetSel) targetSel.value = presetKey;
+
+      const styleObj = STYLE_VARIANTS.find((v) => v.key === presetKey);
+      if (styleObj) {
+        const dipSlider = document.getElementById('diplomacySlider');
+        const vulSlider = document.getElementById('vulgaritySlider');
+        const sarSlider = document.getElementById('sarcasmSlider');
+        if (dipSlider) dipSlider.value = styleObj.diplomacy;
+        if (vulSlider) vulSlider.value = styleObj.vulgarity;
+        if (sarSlider) sarSlider.value = styleObj.sarcasm ?? 10;
+        document.getElementById('dipValue').textContent = styleObj.diplomacy + '%';
+        document.getElementById('vulValue').textContent = styleObj.vulgarity + '%';
+        document.getElementById('sarValue').textContent = (styleObj.sarcasm ?? 10) + '%';
+      }
+
+      syncActiveButtons();
+      refreshOutput();
+    }
+
+    function selectDialect(dialectKey) {
+      state.dialect = dialectKey;
+      const dialectSel = document.getElementById('gtDialectSelect');
+      if (dialectSel) dialectSel.value = dialectKey;
+      syncActiveButtons();
+      refreshOutput();
+    }
+
+    function syncActiveButtons() {
+      const isPresetMode = state.mode === 'preset';
+      const activeStyle = STYLE_VARIANTS.find((v) => v.key === state.preset);
+      const shouldLockDipVul = isPresetMode && Boolean(activeStyle && activeStyle.lockSliders);
+      const dipSlider = document.getElementById('diplomacySlider');
+      const vulSlider = document.getElementById('vulgaritySlider');
+      const sarSlider = document.getElementById('sarcasmSlider');
+      const lockBadge = document.getElementById('sliderLockBadge');
+      if (dipSlider) dipSlider.disabled = shouldLockDipVul;
+      if (vulSlider) vulSlider.disabled = shouldLockDipVul;
+      if (sarSlider) sarSlider.disabled = shouldLockDipVul;
+      if (lockBadge) {
+        lockBadge.textContent = shouldLockDipVul ? '🔒 Dip/Volg/Sarc fissi • UTD libero' : '🔓 Slider liberi';
+        lockBadge.className = shouldLockDipVul ? 'badge badge-warn' : 'badge badge-safe';
+      }
+      document.querySelectorAll('#diplomaticStylesGrid .preset-btn, #stylesGrid .preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', isPresetMode && btn.dataset.key === state.preset);
+      });
+      document.querySelectorAll('#dialectsGrid .preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.key === state.dialect);
+      });
+    }
+
+    function initSelectorsAndButtons() {
+      const srcSel = document.getElementById('gtSourceSelect');
+      const tgtSel = document.getElementById('gtTargetSelect');
+      const diaSel = document.getElementById('gtDialectSelect');
+      const diplomaticGrid = document.getElementById('diplomaticStylesGrid');
+      const stylesGrid = document.getElementById('stylesGrid');
+      const dialectsGrid = document.getElementById('dialectsGrid');
+
+      const srcDipGroup = document.createElement('optgroup');
+      srcDipGroup.label = '🏛️ Gerarchia & Ruoli Diplomatici (12)';
+      const srcOtherGroup = document.createElement('optgroup');
+      srcOtherGroup.label = '💼 Altri Stili & Registri';
+
+      const tgtDipGroup = document.createElement('optgroup');
+      tgtDipGroup.label = '🏛️ Gerarchia & Ruoli Diplomatici (12)';
+      const tgtOtherGroup = document.createElement('optgroup');
+      tgtOtherGroup.label = '💼 Altri Stili & Registri';
+
+      STYLE_VARIANTS.forEach((v) => {
+        const opt1 = document.createElement('option');
+        opt1.value = v.key;
+        opt1.textContent = v.label;
+        (v.group === 'diplomatic' ? srcDipGroup : srcOtherGroup).appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = v.key;
+        opt2.textContent = v.label;
+        (v.group === 'diplomatic' ? tgtDipGroup : tgtOtherGroup).appendChild(opt2);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn';
+        btn.dataset.key = v.key;
+        btn.textContent = v.label;
+        btn.addEventListener('click', () => selectPreset(v.key));
+        (v.group === 'diplomatic' ? diplomaticGrid : stylesGrid).appendChild(btn);
+      });
+
+      srcSel.appendChild(srcDipGroup);
+      srcSel.appendChild(srcOtherGroup);
+      tgtSel.appendChild(tgtDipGroup);
+      tgtSel.appendChild(tgtOtherGroup);
+
+      DIALECT_VARIANTS.forEach((d) => {
+        const opt = document.createElement('option');
+        opt.value = d.key;
+        opt.textContent = d.label;
+        diaSel.appendChild(opt);
+
+        if (d.key !== 'none') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-btn dialect-btn';
+          btn.dataset.key = d.key;
+          btn.textContent = d.label;
+          btn.addEventListener('click', () => {
+            selectDialect(state.dialect === d.key ? 'none' : d.key);
+          });
+          dialectsGrid.appendChild(btn);
+        }
+      });
+
+      tgtSel.value = state.preset;
+      diaSel.value = state.dialect;
+      selectPreset(state.preset);
+    }
+
+    // Event Listeners
+    document.getElementById('inputText').addEventListener('input', refreshOutput);
+
+    document.getElementById('gtSourceSelect').addEventListener('change', (e) => {
+      state.sourcePreset = e.target.value;
+      updateDetectedSourceBadge(document.getElementById('inputText').value);
+      refreshOutput();
+    });
+
+    document.getElementById('gtTargetSelect').addEventListener('change', (e) => {
+      selectPreset(e.target.value);
+    });
+
+    document.getElementById('gtDialectSelect').addEventListener('change', (e) => {
+      selectDialect(e.target.value);
+    });
+
+    document.getElementById('swapBtn').addEventListener('click', () => {
+      const currentOut = document.getElementById('outputText').textContent.trim();
+      const srcSel = document.getElementById('gtSourceSelect');
+      const tgtSel = document.getElementById('gtTargetSelect');
+      const previousTarget = tgtSel.value;
+
+      if (currentOut && !currentOut.startsWith('Inserisci')) {
+        document.getElementById('inputText').value = currentOut;
+      }
+
+      if (srcSel.value !== 'auto') {
+        tgtSel.value = srcSel.value;
+        srcSel.value = previousTarget;
+      } else {
+        const detectedSource = detectSourceStyle(currentOut || document.getElementById('inputText').value);
+        tgtSel.value = detectedSource === previousTarget ? 'diplomatico100' : detectedSource;
+        srcSel.value = 'auto';
+      }
+
+      state.sourcePreset = srcSel.value;
+      selectPreset(tgtSel.value);
+      showToast('⇄ Registri e testo invertiti!');
+    });
+
+    document.getElementById('diplomacySlider').addEventListener('input', (e) => {
+      document.getElementById('dipValue').textContent = e.target.value + '%';
+      state.mode = 'slider';
+      syncActiveButtons();
+      refreshOutput();
+    });
+
+    document.getElementById('vulgaritySlider').addEventListener('input', (e) => {
+      document.getElementById('vulValue').textContent = e.target.value + '%';
+      state.mode = 'slider';
+      syncActiveButtons();
+      refreshOutput();
+    });
+
+    document.getElementById('sarcasmSlider').addEventListener('input', (e) => {
+      document.getElementById('sarValue').textContent = e.target.value + '%';
+      state.mode = 'slider';
+      syncActiveButtons();
+      refreshOutput();
+    });
+
+    document.getElementById('simplicitySlider').addEventListener('input', (e) => {
+      document.getElementById('simplicityValue').textContent = e.target.value + '%';
+      refreshOutput();
+    });
+
+    document.getElementById('combo8020Btn').addEventListener('click', () => {
+      document.getElementById('diplomacySlider').value = 80;
+      document.getElementById('vulgaritySlider').value = 20;
+      document.getElementById('sarcasmSlider').value = 15;
+      document.getElementById('dipValue').textContent = '80%';
+      document.getElementById('vulValue').textContent = '20%';
+      document.getElementById('sarValue').textContent = '15%';
+      state.mode = 'slider';
+      syncActiveButtons();
+      refreshOutput();
+    });
+
+    document.getElementById('clientReadyBtn').addEventListener('click', () => {
+      document.getElementById('diplomacySlider').value = 100;
+      document.getElementById('vulgaritySlider').value = 0;
+      document.getElementById('sarcasmSlider').value = 0;
+      document.getElementById('dipValue').textContent = '100%';
+      document.getElementById('vulValue').textContent = '0%';
+      document.getElementById('sarValue').textContent = '0%';
+      selectDialect('none');
+      selectPreset('diplomatico100');
+      showToast('✨ Impostato su Diplomatico 100%!');
+    });
+
+    document.getElementById('useAiToggle').addEventListener('change', (e) => {
+      state.useAi = e.target.checked;
+      refreshOutput();
+    });
+
+    document.getElementById('useSearchToggle').addEventListener('change', (e) => {
+      state.useSearch = e.target.checked;
+      refreshOutput();
+    });
+
+    document.getElementById('copyOutputBtn').addEventListener('click', () => {
+      copyTextToClipboard(document.getElementById('outputText').textContent);
+    });
+
+    document.getElementById('retranslateBtn').addEventListener('click', refreshOutput);
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      document.getElementById('inputText').value = '';
+      document.getElementById('inputText').focus();
+      refreshOutput();
+    });
+
+    document.getElementById('pasteBtn').addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById('inputText').value = text;
+            refreshOutput();
+            showToast('📋 Testo incollato!');
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById('inputText').focus();
+      showToast('Premi Ctrl+V (o Incolla su smartphone) nel riquadro.');
+    });
+
+    document.querySelectorAll('.example-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('inputText').value = btn.dataset.example;
+        refreshOutput();
+      });
+    });
+
+    document.getElementById('analyzeCoachBtn').addEventListener('click', renderStrategicSolutions);
+    document.getElementById('closeCoachBtn').addEventListener('click', () => {
+      document.getElementById('coachBox').classList.remove('visible');
+    });
+
+    // Avvio iniziale
+    initSelectorsAndButtons();
+  </script>
+</body>
+</html>
