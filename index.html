@@ -2,7 +2,12 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="application-name" content="DIPLOMATOR" />
   <title>DIPLOMATOR — V1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +51,6 @@
       padding: 18px 16px 64px;
     }
 
-    /* Header */
     .topbar {
       background: rgba(15, 23, 42, 0.94);
       border-bottom: 1px solid var(--border);
@@ -211,7 +215,6 @@
       cursor: pointer;
     }
 
-    /* Card */
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -247,7 +250,6 @@
       margin-bottom: 6px;
     }
 
-    /* Google Translate Style Section */
     .gt-card {
       border-color: rgba(99, 102, 241, 0.45);
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(11, 18, 34, 0.98));
@@ -337,7 +339,6 @@
       flex-wrap: wrap;
     }
 
-    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -372,7 +373,6 @@
       border: 1px solid rgba(244, 63, 94, 0.35);
     }
 
-    /* Quick Examples */
     .examples-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -398,7 +398,6 @@
       color: #ffffff;
     }
 
-    /* Two Column Studio Grid */
     .studio-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -411,7 +410,6 @@
       }
     }
 
-    /* Sliders */
     .sliders-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -465,7 +463,6 @@
       color: var(--muted);
     }
 
-    /* Presets & Dialects */
     .presets-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
@@ -505,7 +502,6 @@
       box-shadow: 0 0 0 1px var(--emerald);
     }
 
-    /* Tone Meters */
     .meter-row {
       margin-bottom: 12px;
     }
@@ -533,7 +529,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Strategic Analysis Box */
     .coach-box {
       background: var(--input-bg);
       border: 1px solid rgba(129, 140, 248, 0.4);
@@ -572,7 +567,6 @@
       font-size: 13px;
     }
 
-    /* Comparison Grid */
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -635,12 +629,10 @@
   </style>
 </head>
 <body>
-  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <!-- Icona Cappello Elegante + Cravatta -->
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="11" y="4" width="14" height="10" rx="2" fill="#F8FAFC" />
             <rect x="11" y="11" width="14" height="2.6" fill="#6366F1" />
@@ -659,8 +651,10 @@
       </div>
 
       <div class="controls-bar">
-        <label class="toggle-pill" title="Attiva Gemini Agent AI">
-          <input type="checkbox" id="useAiToggle" checked />
+        <button type="button" class="btn" id="installPwaBtn" style="display:none; border-color:rgba(16,185,129,0.5); color:#6ee7b7;">📲 Installa App</button>
+        <button type="button" class="btn" id="apiKeyBtn" title="Imposta la tua chiave API Google Gemini (salvata solo sul tuo dispositivo)">🔑 API Key</button>
+        <label class="toggle-pill" title="Attiva Gemini Agent AI quando disponibile">
+          <input type="checkbox" id="useAiToggle" />
           <span>🤖 Gemini Agent</span>
         </label>
         <label class="toggle-pill" title="Arricchisci con Google Search">
@@ -674,7 +668,6 @@
   </header>
 
   <main class="container">
-    <!-- SEZIONE TRADUTTORE DEDICATA STILE GOOGLE TRANSLATE -->
     <section class="card gt-card" aria-label="Traduttore stile Google Translate">
       <div class="card-header">
         <div class="card-title">🌐 Traduttore Stile Google Translate</div>
@@ -709,7 +702,6 @@
       </div>
 
       <div class="gt-panes">
-        <!-- Riquadro Sinistro: Input -->
         <div class="gt-pane">
           <div class="gt-pane-top">
             <span style="font-size:12px; font-weight:700; color:#cbd5e1;">📝 Testo originale / Sfogo</span>
@@ -727,23 +719,24 @@
           </div>
         </div>
 
-        <!-- Riquadro Destro: Output -->
         <div class="gt-pane gt-pane-output">
           <div class="gt-pane-top">
             <span style="font-size:12px; font-weight:700; color:#6ee7b7;">✨ Traduzione completa</span>
-            <span id="engineStatus" class="badge badge-safe" style="font-size:11px; padding:2px 8px;">Motore Pronto</span>
+            <span id="engineStatus" class="badge badge-safe" style="font-size:11px; padding:2px 8px;">Motore Locale Attivo</span>
           </div>
 
           <div id="outputText" class="output-box"></div>
 
           <div class="gt-pane-footer">
             <button type="button" class="btn" id="retranslateBtn" style="min-height:34px; padding:5px 11px; font-size:12px;">🔄 Rigenera</button>
-            <button type="button" class="btn btn-emerald" id="copyOutputBtn" style="min-height:34px; padding:5px 14px; font-size:12px;">✅ Copia Traduzione</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn" id="shareAndroidBtn" style="min-height:34px; padding:5px 12px; font-size:12px;">📤 Condividi</button>
+              <button type="button" class="btn btn-emerald" id="copyOutputBtn" style="min-height:34px; padding:5px 14px; font-size:12px;">✅ Copia Traduzione</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Esempi rapidi -->
       <div class="examples-grid">
         <button type="button" class="example-btn" data-example="La pagina funziona, se non avete cambiato l'IP grazie al cazzo che non va niente.">🌐 Caso IP non cambiato</button>
         <button type="button" class="example-btn" data-example="Sta roba è una merda totale, chi l'ha fatta non ha capito un cazzo.">💩 "Sta roba è una merda..."</button>
@@ -751,7 +744,6 @@
         <button type="button" class="example-btn" data-example="Ma che senso ha fare una call alle 18:30 per ripetere cose che stavano già scritte su Jira?">📅 Call inutile alle 18:30</button>
       </div>
 
-      <!-- Box Analisi Strategica & Soluzioni -->
       <div id="coachBox" class="coach-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <strong style="font-size:14px; color:#c7d2fe;">🧠 Analisi Strategica &amp; Soluzioni Pronte all'Uso</strong>
@@ -761,9 +753,7 @@
       </div>
     </section>
 
-    <!-- STUDIO CONTROLLI, STILI, DIALETTI E VOLGAROMETRO -->
     <div class="studio-grid">
-      <!-- Colonna Sinistra: Slider + Stili + Dialetti -->
       <section class="card">
         <div class="card-header">
           <div class="card-title">🎚️ Calibrazione Fine, Stili &amp; Dialetti</div>
@@ -777,9 +767,9 @@
           <div class="slider-card">
             <div class="slider-top">
               <span style="color:#6ee7b7;">🎩 DIPLOMAZIA</span>
-              <span id="dipValue" class="badge badge-safe" style="padding:2px 8px;">80%</span>
+              <span id="dipValue" class="badge badge-safe" style="padding:2px 8px;">100%</span>
             </div>
-            <input type="range" id="diplomacySlider" min="0" max="100" value="80" />
+            <input type="range" id="diplomacySlider" min="0" max="100" value="100" />
             <div class="slider-scale">
               <span>Diretto</span>
               <span>Cortese</span>
@@ -790,9 +780,9 @@
           <div class="slider-card">
             <div class="slider-top">
               <span style="color:#fda4af;">🤬 VOLGARITÀ</span>
-              <span id="vulValue" class="badge badge-danger" style="padding:2px 8px;">20%</span>
+              <span id="vulValue" class="badge badge-danger" style="padding:2px 8px;">0%</span>
             </div>
-            <input type="range" id="vulgaritySlider" min="0" max="100" value="20" />
+            <input type="range" id="vulgaritySlider" min="0" max="100" value="0" />
             <div class="slider-scale">
               <span>Educato</span>
               <span>Colorito</span>
@@ -803,9 +793,9 @@
           <div class="slider-card">
             <div class="slider-top">
               <span style="color:#fcd34d;">🙃 SARCASMO</span>
-              <span id="sarValue" class="badge badge-warn" style="padding:2px 8px;">15%</span>
+              <span id="sarValue" class="badge badge-warn" style="padding:2px 8px;">0%</span>
             </div>
-            <input type="range" id="sarcasmSlider" min="0" max="100" value="15" />
+            <input type="range" id="sarcasmSlider" min="0" max="100" value="0" />
             <div class="slider-scale">
               <span>Lineare</span>
               <span>Pungente</span>
@@ -827,7 +817,7 @@
           </div>
         </div>
 
-        <div class="group-label">🏛️ Gerarchia &amp; Ruoli Diplomatici (Diplomazia/Volgarità fissi • UTD modificabile)</div>
+        <div class="group-label">🏛️ Gerarchia &amp; Ruoli Diplomatici (Diplomazia/Volgarità/Sarcasmo fissi • UTD modificabile)</div>
         <div class="presets-grid" id="diplomaticStylesGrid"></div>
 
         <div class="group-label">💼 Stili Operativi, Forbiti, Storici &amp; Coloriti (Slider liberi)</div>
@@ -837,11 +827,10 @@
         <div class="presets-grid" id="dialectsGrid" style="margin-bottom:0;"></div>
       </section>
 
-      <!-- Colonna Destra: Volgarometro™ & Rischio -->
       <section class="card">
         <div class="card-header">
           <div class="card-title">📊 Analisi Tono &amp; Volgarometro™ (Confronto)</div>
-          <span id="riskBadge" class="badge badge-danger">🚨 Rischio Alto</span>
+          <span id="riskBadge" class="badge badge-danger">🚨 Orig: Rischio Alto</span>
         </div>
 
         <div class="meter-row">
@@ -895,7 +884,6 @@
       </section>
     </div>
 
-    <!-- CONFRONTO COMPLETO SENZA TAGLI -->
     <section class="card" style="margin-bottom:0;">
       <div class="card-header">
         <div class="card-title">📋 Tutte le Opzioni a Confronto (Testo Completo Integrale)</div>
@@ -907,7 +895,71 @@
 
   <div id="toast" class="toast">✅ Copiato negli appunti!</div>
 
+  <!-- Modale Impostazione API Key Google Gemini -->
+  <div id="apiKeyModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); z-index:80; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:var(--panel); border:1px solid var(--border-soft); border-radius:18px; max-width:460px; width:100%; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:15px; color:#fff;">🔑 Chiave API Google Gemini</strong>
+        <button type="button" class="btn" id="closeApiModalBtn" style="min-height:30px; padding:2px 10px; font-size:12px;">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px; line-height:1.5;">
+        La chiave viene salvata <strong>solo nel tuo browser</strong> (<code>localStorage</code>) e mai caricata su GitHub.
+        Puoi crearla gratis su <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:#818cf8; text-decoration:underline;">Google AI Studio</a>.
+      </p>
+      <input type="password" id="apiKeyInput" placeholder="Incolla qui la chiave (es. AIzaSy...)" style="width:100%; background:var(--input-bg); color:var(--text); border:1px solid var(--border-soft); border-radius:12px; padding:10px 12px; font-size:13px; outline:none; margin-bottom:14px;" />
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn" id="clearApiKeyBtn" style="color:#fda4af;">Rimuovi</button>
+        <button type="button" class="btn btn-emerald" id="saveApiKeyBtn">💾 Salva e Attiva AI</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // Manifest PWA dinamico per installazione su Android ("Aggiungi a schermata Home / Installa app")
+    (function registerPwaManifest() {
+      try {
+        const svgIcon = encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#1e1b4b"/><rect x="11" y="4" width="14" height="10" rx="2" fill="#F8FAFC"/><rect x="11" y="11" width="14" height="2.6" fill="#6366F1"/><rect x="6" y="13.5" width="24" height="2.8" rx="1.4" fill="#F8FAFC"/><path d="M15.5 19.5H20.5L19.5 22.5H16.5L15.5 19.5Z" fill="#10B981"/><path d="M16.5 22.5H19.5L21 30.5L18 33.5L15 30.5L16.5 22.5Z" fill="#6366F1"/></svg>`
+        );
+        const manifest = {
+          name: 'DIPLOMATOR — V1',
+          short_name: 'DIPLOMATOR',
+          description: 'Traduttore Diplomatico, Dialetti & UTD',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#070b14',
+          theme_color: '#0f172a',
+          icons: [
+            { src: `data:image/svg+xml;utf8,${svgIcon}`, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ],
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installPwaBtn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    const installPwaBtnEl = document.getElementById('installPwaBtn');
+    if (installPwaBtnEl) {
+      installPwaBtnEl.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installPwaBtnEl.style.display = 'none';
+      });
+    }
+
     const STYLE_VARIANTS = [
       { key: 'diplomatico100', group: 'diplomatic', label: '🕊️ Diplomatico 100%', diplomacy: 100, vulgarity: 0, sarcasm: 0, lockSliders: true },
       { key: 'ambasciatore', group: 'diplomatic', label: '🏛️ Ambasciatore (Rapp. Perm. / Nunzio / Alto Comm.)', diplomacy: 100, vulgarity: 0, sarcasm: 0, lockSliders: true },
@@ -953,7 +1005,7 @@
       preset: 'diplomatico100',
       sourcePreset: 'auto',
       dialect: 'none',
-      useAi: true,
+      useAi: false,
       useSearch: false,
       requestSeq: 0,
       aiTimer: null,
@@ -1026,6 +1078,7 @@
       });
 
       cleaned = cleaned.replace(/^(ma|e comunque)\s+/i, '').trim();
+      if (!cleaned) return 'Si richiede cortesemente un riscontro in merito a quanto segnalato.';
       cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
       if (!/[.?!]$/.test(cleaned)) cleaned += '.';
       return cleaned;
@@ -1053,7 +1106,8 @@
 
     function applyDialectOverlay(text, dialectKey) {
       if (!dialectKey || dialectKey === 'none') return text;
-      const clean = text.trim();
+      const clean = (text || '').trim();
+      if (!clean) return clean;
       const lower = clean.charAt(0).toLowerCase() + clean.slice(1);
 
       const overlays = {
@@ -1083,7 +1137,7 @@
           ambasciatore: "Eccellenza, nell'ambito delle nostre plenipotenziarie verifiche, ho l'onore di rappresentarLe che la pagina web risulta pienamente operante; nondimeno, finché codesta Sede non avrà ratificato il mutamento dell'indirizzo IP, ogni canale di dialogo resterà sospeso.",
           inviato_speciale: "Su preciso mandato straordinario per la risoluzione della presente crisi tecnica, attesto che la pagina è pienamente attiva; si richiede tuttavia l'immediato sblocco bilaterale tramite l'aggiornamento dell'indirizzo IP.",
           ministro_plen: "Avvalendomi dei pieni poteri conferitimi sulla piattaforma, comunico ufficialmente che la pagina risponde regolarmente; la piena ripresa delle relazioni telematiche resta subordinata all'attuazione del nuovo indirizzo IP.",
-          consigliere_dip: "Sul piano della strategia istituzionale, evidenzio con discrezione che la nostra pagina è perfettamente funzionante, mentre il mancato allineamento dell'indirizzo IP rappresenta l'unico nodo politico-operativo da sciogliere.",
+          consigliere_dip: "Sul piano della strategia istituzionale, evidenzio con discrezione che la nostra pagina è perfettamente funzionante, mentre il mancato allineamento dell'indirizzo IP rappresenta il principale nodo operativo da sciogliere.",
           incaricato_affari: "In assenza del titolare e nelle more della reggenza corrente, assicuro la continuità operativa della pagina e sollecito con urgenza il completamento tecnico del cambio IP.",
           consigliere_amb: "Nel coordinamento ordinario tra le nostre cancellerie tecniche, segnalo che la pagina è attiva e che occorre semplicemente finalizzare la procedura di variazione dell'indirizzo IP.",
           consigliere_leg: "Sotto il profilo regolamentare e procedurale della delegazione, si rileva che la pagina è conforme e attiva, ma l'omessa trascrizione del nuovo IP impedisce l'instradamento.",
@@ -1116,7 +1170,7 @@
 
       const genericMap = {
         diplomatico100: `Gentile interlocutore, desideriamo segnalare cortesemente che ${lower}. Restiamo a completa disposizione per allinearci sulla soluzione migliore.`,
-        ambasciatore: `Eccellenza, nell'esercizio delle mie funzioni di Rappresentante Permanente, ho l'alto onore di significarLe che ${lower}, confidando nella nostra consolidata intesa per un sollecito composito.`,
+        ambasciatore: `Eccellenza, nell'esercizio delle mie funzioni di Rappresentante Permanente, ho l'alto onore di significarLe che ${lower}, confidando nella nostra consolidata intesa.`,
         inviato_speciale: `In qualità di Inviato Speciale incaricato di seguire questo dossier prioritario, porto alla Vostra attenzione che ${lower}, auspicando una rapida intesa risolutiva.`,
         ministro_plen: `In veste di Ministro Plenipotenziario, comunico ufficialmente che ${lower}, restando pronto a sottoscrivere le misure operative necessarie al superamento dell'impasse.`,
         consigliere_dip: `Sotto il profilo dell'opportunità istituzionale e del posizionamento strategico, suggerisco di considerare con attenzione che ${lower}.`,
@@ -1168,7 +1222,7 @@
         const polite = transformByPreset(text, 'professionale');
         return vulgarity < 45
           ? `${polite} Detto ciò, continuare a rincorrere queste sviste sta diventando un bel po' una rottura.`
-          : `${polite} Però diciamocelo chiaramente: è davvero una rottura di cazzo doverlo ripetere ogni volta.`;
+          : `${polite} Però diciamocelo chiaramente: è davvero una rottura di cazzo doverlo ripetere ogni singola volta.`;
       }
       if (diplomacy < 40) {
         if (vulgarity >= 75) return transformByPreset(text, 'volgare100');
@@ -1211,13 +1265,10 @@
       if (!t) return 'informale';
 
       const tone = analyzeTone(rawText);
-
-      // 1. Volgarometro™
       if (tone.vulgarity >= 65) return 'volgare100';
       if (tone.vulgarity >= 35) return 'volgare50';
       if (tone.vulgarity >= 15) return 'volgare25';
 
-      // 2. Registri forbiti, storici & caratteriali
       if (/\b(eccellenza|rappresentante permanente|nunzio|alto commissario|plenipotenziarie)\b/.test(t)) return 'ambasciatore';
       if (/\b(inviato speciale|mandato straordinario|sblocco bilaterale)\b/.test(t)) return 'inviato_speciale';
       if (/\b(ministro plenipotenziario|pieni poteri)\b/.test(t)) return 'ministro_plen';
@@ -1236,16 +1287,13 @@
       if (/\b(gregge|ovile|sentiero|pascolo)\b/.test(t)) return 'pastore';
       if (/\b(opra|ch'è|ond'è|dante|commedia|giron)\b/.test(t)) return 'dantesco';
 
-      // 3. Stili operativi e tecnici
       if (/\b(status|http|dns|ip|record|log|endpoint|bug|commit|deploy|ticket|jira)\b/.test(t)) return 'tecnico';
       if (/\b(sinergie|deliverable|stakeholder|follow-up|allineamento|kpi|roadmap|benchmark)\b/.test(t)) return 'corporate';
       if (/\b(tutela|diritto|personale|rappresentanza|disconnessione|procedura|ripartizione)\b/.test(t)) return 'sindacale';
       if (/\b(gentile|cortesemente|cordiali|auspichiamo|ringraziamo|riscontro)\b/.test(t)) return 'diplomatico100';
       if (/\b(buongiorno|cordialmente|gentilmente|in merito|segnalo)\b/.test(t)) return 'professionale';
 
-      // 4. Sarcasmo / Passivo-aggressivo
       if (tone.sarcasm >= 45) return 'passivo';
-
       return 'informale';
     }
 
@@ -1390,8 +1438,8 @@
     }
 
     async function callGeminiAgent(rawText, targetToneLabel, sourceStyleKey, dialectKey, useSearch) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const apiKey = (localStorage.getItem('diplomator_gemini_api_key') || "").trim();
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
 
       const sourceObj = STYLE_VARIANTS.find((s) => s.key === sourceStyleKey);
       const sourceDesc = sourceObj ? sourceObj.label : sourceStyleKey;
@@ -1408,7 +1456,6 @@
         `${dialectInstruction}\n` +
         `REGOLE:\n` +
         `- Traduci l'INTERO testo mantenendo tutti i concetti, dettagli tecnici e richieste senza riassumere né tagliare nulla.\n` +
-        `- Se il registro richiesto è "UTD Documentazione", spiega ogni passaggio nel modo più semplice, lineare e chiaro possibile per la documentazione tecnica/utente.\n` +
         `- Restituisci SOLO il testo finale pronto da copiare, senza premesse né virgolette.`;
 
       const payload = {
@@ -1420,24 +1467,16 @@
         payload.tools = [{ google_search: {} }];
       }
 
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          const result = await response.json();
-          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error('Risposta vuota');
-          return { text: text.trim() };
-        } catch (err) {
-          if (attempt === delays.length) throw err;
-          await new Promise((r) => setTimeout(r, delays[attempt]));
-        }
-      }
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const result = await response.json();
+      const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Risposta vuota');
+      return { text: text.trim() };
     }
 
     function refreshOutput() {
@@ -1456,15 +1495,16 @@
       updateToneMeters(rawText, localText);
 
       clearTimeout(state.aiTimer);
+      const statusEl = document.getElementById('engineStatus');
       if (!state.useAi || !rawText.trim()) {
-        document.getElementById('engineStatus').textContent = 'Motore Locale Attivo';
-        document.getElementById('engineStatus').className = 'badge badge-info';
+        statusEl.textContent = 'Motore Locale Attivo';
+        statusEl.className = 'badge badge-info';
         return;
       }
 
       const seq = ++state.requestSeq;
-      document.getElementById('engineStatus').textContent = '⏳ Gemini Agent...';
-      document.getElementById('engineStatus').className = 'badge badge-warn';
+      statusEl.textContent = '⏳ Gemini Agent...';
+      statusEl.className = 'badge badge-warn';
 
       state.aiTimer = setTimeout(async () => {
         try {
@@ -1473,17 +1513,18 @@
           if (seq === state.requestSeq) {
             document.getElementById('outputText').textContent = aiPayload.text;
             updateToneMeters(rawText, aiPayload.text);
-            document.getElementById('engineStatus').textContent = state.useSearch ? '✨ Gemini Agent + Web' : '✨ Gemini Agent';
-            document.getElementById('engineStatus').className = 'badge badge-safe';
+            statusEl.textContent = state.useSearch ? '✨ Gemini Agent + Web' : '✨ Gemini Agent';
+            statusEl.className = 'badge badge-safe';
           }
         } catch (e) {
           if (seq === state.requestSeq) {
-            document.getElementById('engineStatus').textContent = 'Motore Locale (Fallback)';
-            document.getElementById('engineStatus').className = 'badge badge-info';
+            document.getElementById('outputText').textContent = localText;
             updateToneMeters(rawText, localText);
+            statusEl.textContent = 'Motore Locale Attivo';
+            statusEl.className = 'badge badge-info';
           }
         }
-      }, 420);
+      }, 250);
     }
 
     function renderStrategicSolutions() {
@@ -1659,7 +1700,6 @@
       selectPreset(state.preset);
     }
 
-    // Event Listeners
     document.getElementById('inputText').addEventListener('input', refreshOutput);
 
     document.getElementById('gtSourceSelect').addEventListener('change', (e) => {
@@ -1764,6 +1804,18 @@
       copyTextToClipboard(document.getElementById('outputText').textContent);
     });
 
+    document.getElementById('shareAndroidBtn').addEventListener('click', async () => {
+      const text = document.getElementById('outputText').textContent.trim();
+      if (!text) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'DIPLOMATOR — V1', text });
+          return;
+        } catch (e) {}
+      }
+      copyTextToClipboard(text);
+    });
+
     document.getElementById('retranslateBtn').addEventListener('click', refreshOutput);
 
     document.getElementById('clearBtn').addEventListener('click', () => {
@@ -1800,7 +1852,53 @@
       document.getElementById('coachBox').classList.remove('visible');
     });
 
-    // Avvio iniziale
+    // Gestione API Key Google Gemini salvata solo in locale (localStorage)
+    const apiKeyModal = document.getElementById('apiKeyModal');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const apiKeyBtn = document.getElementById('apiKeyBtn');
+
+    function updateApiKeyBtnStyle() {
+      const hasKey = Boolean((localStorage.getItem('diplomator_gemini_api_key') || '').trim());
+      apiKeyBtn.textContent = hasKey ? '🔑 API Key ✓' : '🔑 API Key';
+      apiKeyBtn.style.borderColor = hasKey ? 'rgba(16,185,129,0.6)' : 'var(--border-soft)';
+      apiKeyBtn.style.color = hasKey ? '#6ee7b7' : 'var(--text)';
+    }
+
+    apiKeyBtn.addEventListener('click', () => {
+      apiKeyInput.value = localStorage.getItem('diplomator_gemini_api_key') || '';
+      apiKeyModal.style.display = 'flex';
+    });
+
+    document.getElementById('closeApiModalBtn').addEventListener('click', () => {
+      apiKeyModal.style.display = 'none';
+    });
+
+    document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+      const val = apiKeyInput.value.trim();
+      if (val) {
+        localStorage.setItem('diplomator_gemini_api_key', val);
+        document.getElementById('useAiToggle').checked = true;
+        state.useAi = true;
+        showToast('✅ API Key salvata sul dispositivo!');
+      } else {
+        localStorage.removeItem('diplomator_gemini_api_key');
+        showToast('ℹ️ API Key vuota rimossa.');
+      }
+      updateApiKeyBtnStyle();
+      apiKeyModal.style.display = 'none';
+      refreshOutput();
+    });
+
+    document.getElementById('clearApiKeyBtn').addEventListener('click', () => {
+      localStorage.removeItem('diplomator_gemini_api_key');
+      apiKeyInput.value = '';
+      updateApiKeyBtnStyle();
+      apiKeyModal.style.display = 'none';
+      showToast('🗑️ API Key rimossa.');
+      refreshOutput();
+    });
+
+    updateApiKeyBtnStyle();
     initSelectorsAndButtons();
   </script>
 </body>
